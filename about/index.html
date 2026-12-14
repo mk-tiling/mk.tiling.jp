@@ -39,7 +39,8 @@
 
       const element = event.target.closest("[data-goatcounter-click]");
       if (element) {
-        element.dataset.goatcounterReferrer ??= window.location.pathname;
+        element.dataset.goatcounterReferrer ??=
+          window.location.origin + window.location.pathname;
 
         // Bind newly inserted links before this event reaches the link itself.
         if (!element.dataset.goatcounterBound) {
